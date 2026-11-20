@@ -232,6 +232,18 @@
       </svg>
       <h1>Hello, {{ title() }}</h1>
       <p>Congratulations! Your app is running. 🎉</p>
+      <form class="registration-form" (submit)="$event.preventDefault()">
+        <label for="full-name">Full name</label>
+        <input
+          id="full-name"
+          name="fullName"
+          type="text"
+          placeholder="Full name"
+          autocomplete="name"
+          required
+        />
+        <button type="submit">Register</button>
+      </form>
     </div>
     <div class="divider" role="separator" aria-label="Divider"></div>
     <div class="right-side">
