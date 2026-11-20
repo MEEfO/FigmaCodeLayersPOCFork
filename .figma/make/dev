@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+export NG_ALLOWED_HOSTS=localhost
+exec npm exec ng serve -- --host 0.0.0.0 --port "$PORT"
