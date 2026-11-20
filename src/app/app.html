@@ -233,17 +233,18 @@
       <h1>Hello, {{ title() }}</h1>
       <p>Congratulations! Your app is running. 🎉</p>
       <form class="registration-form" (submit)="$event.preventDefault()">
-        <label for="full-name">Full name</label>
-        <input
-          pInputText
-          class="registration-input"
-          id="full-name"
-          name="fullName"
-          type="text"
-          placeholder="Full name"
-          autocomplete="name"
-          required
-        />
+        <p-floatlabel variant="on" class="registration-field">
+          <input
+            pInputText
+            class="registration-input"
+            id="full-name"
+            name="fullName"
+            type="text"
+            autocomplete="name"
+            required
+          />
+          <label for="full-name">Full name</label>
+        </p-floatlabel>
         <p-button label="Register" type="submit" [fluid]="true" />
       </form>
     </div>

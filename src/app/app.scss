@@ -5,10 +5,8 @@
   width: min(100%, 20rem);
   margin-top: 1.75rem;
 
-  label {
-    color: var(--gray-900);
-    font-size: 0.875rem;
-    font-weight: 600;
+  .registration-field {
+    width: 100%;
   }
 
   .registration-input {
