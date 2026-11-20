@@ -235,6 +235,8 @@
       <form class="registration-form" (submit)="$event.preventDefault()">
         <label for="full-name">Full name</label>
         <input
+          pInputText
+          class="registration-input"
           id="full-name"
           name="fullName"
           type="text"
@@ -242,7 +244,7 @@
           autocomplete="name"
           required
         />
-        <button type="submit">Register</button>
+        <p-button label="Register" type="submit" [fluid]="true" />
       </form>
     </div>
     <div class="divider" role="separator" aria-label="Divider"></div>
