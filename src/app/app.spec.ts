@@ -33,6 +33,14 @@ describe('Health Portal', () => {
     };
     await click('.action .cover');
     expect(router.url).toBe('/appointments');
+    const historyRows = () => root.querySelectorAll('.history tbody tr');
+    expect(historyRows().length).toBe(5);
+    expect(historyRows()[0].textContent).toContain('Dr Priya Shah');
+    await click('.history .p-paginator-next');
+    expect(historyRows().length).toBe(5);
+    expect(historyRows()[0].textContent).toContain('Riverside Health Centre');
+    await click('.history .p-paginator-next');
+    expect(historyRows().length).toBe(2);
     await click('.book button');
     await click('.slots button');
     await click('.buttons button');

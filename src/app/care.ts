@@ -4,11 +4,44 @@ import { Card } from 'primeng/card';
 import { Button } from 'primeng/button';
 import { Message } from 'primeng/message';
 import { Avatar } from 'primeng/avatar';
+import { TableModule } from 'primeng/table';
 import { Portal, Visit, gp } from './portal';
 import { focusStep } from './focus';
 
 @Component({
-  imports: [Button, Card, Message],
+  imports: [Button, Card, Message, TableModule],
+  styles: `
+    .history {
+      display: block;
+      border: 1px solid var(--line);
+      border-radius: var(--round);
+      overflow: hidden;
+      --p-datatable-header-cell-background: var(--paper);
+    }
+    .history th,
+    .history td {
+      color: var(--muted);
+      font-size: var(--p-form-field-sm-font-size);
+      padding: var(--space) calc(1.5 * var(--space));
+    }
+    .history strong {
+      display: block;
+      margin-bottom: 0.2em;
+      font-size: 1rem;
+    }
+    .history :is(th, td):last-child {
+      text-align: right;
+    }
+    @media (max-width: 38em) {
+      .history th,
+      .history td {
+        padding-inline: calc(0.6 * var(--space));
+      }
+      .history strong {
+        font-size: inherit;
+      }
+    }
+  `,
   template: ` <div class="page">
     <div class="row">
       <div role="heading" aria-level="1" tabindex="-1">Appointments</div>
@@ -62,14 +95,33 @@ import { focusStep } from './focus';
           </div></p-card
         >
       }
-      @if (store.past(); as v) {
+      @if (store.past().length) {
         <div role="heading" aria-level="2">Past appointments</div>
-        <p-card
-          ><div class="row">
-            <strong>{{ v.date }}, {{ v.time }}</strong
-            ><span>{{ gp.name }} · {{ gp.surgery }}</span>
-          </div></p-card
+        <p-table
+          class="history"
+          [value]="store.past()"
+          [paginator]="true"
+          [rows]="5"
+          [showFirstLastIcon]="false"
         >
+          <ng-template #header>
+            <tr>
+              <th scope="col">Physician</th>
+              <th scope="col">Location</th>
+              <th scope="col">Date</th>
+            </tr>
+          </ng-template>
+          <ng-template #body let-visit>
+            <tr>
+              <td>
+                <strong>{{ visit.name }}</strong
+                >{{ visit.role }}
+              </td>
+              <td>{{ visit.location }}</td>
+              <td>{{ visit.date }}</td>
+            </tr>
+          </ng-template>
+        </p-table>
       }
     }
   </div>`,

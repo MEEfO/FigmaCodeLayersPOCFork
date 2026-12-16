@@ -6,6 +6,21 @@ export interface Visit {
   date: string;
   time: string;
 }
+const clinicians = {
+  gp: { name: gp.name, role: 'GP', location: gp.surgery },
+  assistant: { name: 'Ella Morgan', role: 'GP assistant', location: gp.surgery },
+  cardiology: {
+    name: 'Dr Daniel Chen',
+    role: 'Cardiology referral',
+    location: 'Oakfield Health Centre',
+  },
+  dermatology: {
+    name: 'Dr Maya Patel',
+    role: 'Dermatology referral',
+    location: 'Riverside Health Centre',
+  },
+};
+type PastVisit = (typeof clinicians)[keyof typeof clinicians] & { date: string };
 interface Medicine {
   name: string;
   requested: boolean;
@@ -40,9 +55,32 @@ export function schedule(now: Date) {
     day.setUTCDate(day.getUTCDate() + n);
   }
   const today = day.getTime();
-  advance(-10);
-  while (day.getUTCDay() % 6 === 0) advance(-1);
-  const past = visit('10:30');
+  const historyDate = new Intl.DateTimeFormat('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+  const history: [number, keyof typeof clinicians][] = [
+    [10, 'gp'],
+    [24, 'assistant'],
+    [43, 'cardiology'],
+    [59, 'gp'],
+    [87, 'assistant'],
+    [113, 'dermatology'],
+    [142, 'gp'],
+    [174, 'assistant'],
+    [206, 'cardiology'],
+    [237, 'gp'],
+    [282, 'assistant'],
+    [326, 'gp'],
+  ];
+  const past = history.map(([daysAgo, clinician]) => {
+    day.setTime(today);
+    advance(-daysAgo);
+    while (day.getUTCDay() % 6 === 0) advance(-1);
+    return { ...clinicians[clinician], date: historyDate.format(day) };
+  });
   day.setTime(today);
   const slots: Visit[] = [];
   for (let i = 0; i < 4; i++) {
@@ -59,7 +97,7 @@ export class Portal {
   patient = { name: 'Alex Taylor', initials: 'AT' };
   slots = signal<Visit[]>([]);
   visits = signal<Visit[]>([]);
-  past = signal<Visit | null>(null);
+  past = signal<PastVisit[]>([]);
   initialise(now: Date) {
     const { past, slots, next } = schedule(now);
     this.past.set(past);
