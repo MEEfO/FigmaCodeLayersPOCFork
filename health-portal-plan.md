@@ -25,6 +25,21 @@ Use dedicated pages with a consistent **Back to home** action, page heading and 
 3. **Protected inbox** (`/inbox`): list two fictional conversations with Dr Shah, one unread. Opening a thread shows chronological, sender-labelled messages and marks it read; returning to the list or home reflects the count. Provide **New message** to the fixed GP and **Reply** within a thread. Use a labelled multiline composer, reject blank submissions, trim text, render as plain text and prevent duplicate sends. Use the first line as the subject for new threads. Append the sent message, move the thread to the top and clear the composer. Preserve unsent drafts per conversation in memory until sent or explicitly discarded. No fabricated live replies. Show “For non-urgent messages only” and clarify that demo messages are not delivered. Do not claim real encryption or security.
 4. **Your GP** (`/gp`): show the same GP and surgery, a short fictional professional profile, full UK postal address, surgery opening hours and reception number. **Contact reception** reveals the number and a **Copy number** action with success feedback; keep the number selectable if clipboard access is unavailable. Use a UK fictional-use number such as 020 7946 0123. Do not place real calls. Show **Change GP** as a clearly inactive action; no transfer flow or map integration.
 
+## PrimeNG colour system
+
+Use Lara’s built-in shades, not custom colour values. Keep the cards neutral and concentrate colour in the rounded icon tiles. These saturated tiles replace the softly tinted icon backgrounds described above. The main actions remain Indigo across every section.
+
+| Role | PrimeNG token | Reference hex | Foreground and measured contrast |
+| --- | --- | --- | --- |
+| Primary: brand, Appointments tile and primary buttons | Indigo 600 | `#4F46E5` | White, 6.29:1 |
+| Secondary accent: Prescriptions tile | Teal 500 | `#14B8A6` | Teal 950, 5.81:1 |
+| Tertiary accent: Protected inbox tile | Amber 500 | `#F59E0B` | Amber 950, 6.97:1 |
+
+- Indigo 500 narrowly misses the 4.5:1 text threshold with white. Use 600 instead, then 700 on hover and 800 when pressed. Keep the GP card quiet with a neutral avatar and Indigo navigation affordance.
+- For compact status text on light surfaces use Indigo 600, Teal 700 and Amber 700 on the matching 50 tint (5.62:1, 5.25:1 and 4.84:1). Use neutral Lara text for titles and descriptions. Keep the inbox accent distinct from warning messages by using the envelope symbol and explicit unread count, not warning styling.
+- In `app.config.ts`, use `definePreset` from `@primeuix/themes` to extend Lara with the Indigo primary scale and the light-mode overrides above. Preserve Lara’s dark-mode primary mapping (400, 300 hover, 200 pressed). In dark mode keep the same solid icon tile pairs and use 400 text on matching 950 tints for summaries. Reference PrimeNG tokens in styles; hex values here are for review only. Do not redefine semantic success, warning or error colours.
+- Verify both modes: at least 4.5:1 for ordinary text and 3:1 for essential icons and focus indicators against adjacent surfaces. Keep distinct symbols and labels so the cards work without colour.
+
 ## Implementation
 
 - Keep the existing Angular standalone, zoneless, hydrated app, PrimeNG 21 Lara preset, local Material Symbols Outlined font and current dependency versions. Remove starter markup, sample form styles and starter branding; update the document title and remove the Angular favicon reference. No new UI libraries, custom palette, external fonts or stock imagery.
