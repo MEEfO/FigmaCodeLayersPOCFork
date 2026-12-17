@@ -7,6 +7,41 @@ import { providePrimeNG } from 'primeng/config';
 import Lara from '@primeuix/themes/lara';
 
 describe('Health Portal', () => {
+  it('opens notifications, follows an alert and clears the remaining badge', async () => {
+    TestBed.configureTestingModule({
+      imports: [App],
+      providers: [provideRouter(routes), providePrimeNG({ theme: { preset: Lara } })],
+    });
+    const fixture = TestBed.createComponent(App);
+    const root: HTMLElement = fixture.nativeElement;
+    const router = TestBed.inject(Router);
+    await router.navigateByUrl('/');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    await new Promise(requestAnimationFrame);
+    const click = async (selector: string) => {
+      root.querySelector<HTMLButtonElement>(selector)!.click();
+      await fixture.whenStable();
+      fixture.detectChanges();
+      await new Promise(requestAnimationFrame);
+    };
+    await click('.bell');
+    expect(root.querySelectorAll('.notice').length).toBe(7);
+    expect(root.querySelectorAll('.dot').length).toBe(3);
+    expect(root.querySelector('.bell')!.clientWidth).toBe(44);
+    await click('.notice');
+    expect(router.url).toBe('/inbox');
+    expect(root.querySelector('.count')?.textContent).toBe('2');
+    await click('.bell');
+    await click('.all');
+    expect(root.querySelector('.count')).toBeNull();
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    await fixture.whenStable();
+    expect(root.querySelector('#notices')).toBeNull();
+    await click('.bell');
+    await click('main');
+    expect(root.querySelector('#notices')).toBeNull();
+  });
   it('renders full-card actions, updates summaries across all flows and shows reception details', async () => {
     TestBed.configureTestingModule({
       imports: [App],
